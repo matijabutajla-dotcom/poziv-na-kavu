@@ -2,7 +2,7 @@
 <html lang="hr">
 <head>
   <meta charset="UTF-8">
-  <title>Poziv na kavu ☕</title>
+  <title>Kava?</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -49,28 +49,45 @@
 <body>
 
 <div class="box">
-  <h1>☕ Coffee Request</h1>
-  <p>Hej! Hoćeš li sa mnom na kavu? 😄</p>
+  <h1 id="question">Ozbiljno pitanje: kava sad ili kava odmah?</h1>
   
-  <button id="yes" onclick="accept()">Da ❤️</button>
-  <button id="no">Ne 😢</button>
+  <button id="yes" onclick="accept()">Ajmo ☕</button>
+  <button id="no">Ne</button>
 </div>
 
 <script>
   const noBtn = document.getElementById("no");
+  const question = document.getElementById("question");
+
+  const messages = [
+    "Jesi sigurna? Kava je dobra ideja.",
+    "Ajde nemoj tako brzo odustat 😄",
+    "Imam osjećaj da ćeš kliknut 'da'...",
+    "Ovo je već sumnjivo ponašanje 🤔",
+    "Kava > sve ostalo, realno.",
+    "Okej, ali gumb i dalje bježi 😄",
+    "Zadnja šansa prije nego naručim sam 😄"
+  ];
+
+  let i = 0;
 
   noBtn.addEventListener("mouseover", () => {
+    // pomak gumba
     const x = Math.random() * (window.innerWidth - 100);
     const y = Math.random() * (window.innerHeight - 50);
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
+
+    // promjena teksta
+    question.innerText = messages[i % messages.length];
+    i++;
   });
 
   function accept() {
     document.body.innerHTML = `
       <div style="margin-top:100px;">
-        <h1>Yesss! 🎉</h1>
-        <p>Dogovoreno! ☕😄</p>
+        <h1>Dogovoreno 😄</h1>
+        <p>Vidimo se na kavi ☕</p>
       </div>
     `;
   }
