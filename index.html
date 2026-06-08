@@ -51,13 +51,23 @@
 
     .map {
       margin-top: 20px;
-      display: none;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.7s ease;
     }
 
-    .map a {
-      color: #58a6ff;
-      text-decoration: none;
-      font-weight: bold;
+    .map.show {
+      max-height: 400px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    iframe {
+      border: 0;
+      border-radius: 10px;
+      margin-top: 10px;
     }
   </style>
 </head>
@@ -70,12 +80,16 @@
   <button id="yes" onclick="accept()">Ajmo 😄</button>
   <button id="no">Ne</button>
 
-  <div class="map" id="map">
-    📍 Klupica:
+  <div id="map" class="map">
+    📍 Tvoja klupica:
     <br>
-    <a href="https://www.google.com/maps" target="_blank">
-      Otvori lokaciju klupice
-    </a>
+    <iframe
+      width="300"
+      height="250"
+      loading="lazy"
+      allowfullscreen
+      src="https://www.google.com/maps?q=45.798446,15.948483&z=17&output=embed">
+    </iframe>
   </div>
 </div>
 
@@ -85,13 +99,13 @@
   const map = document.getElementById("map");
 
   const messages = [
-    "Sigurno? Klupica + kava = top kombinacija 😄",
-    "Ajde razmisli još jednom ☕",
-    "Samo jedna kava, ništa strašno 😏",
-    "Ovo je sumnjivo odbijanje 🤔",
-    "Kava čeka... 😄",
-    "Ne budi tako ozbiljna 😄",
-    "Zadnja šansa prije nego odem sam 😄"
+    "Sigurno? Klupica čeka 😄",
+    "Ajde još jednom razmisli ☕",
+    "Ovo je dobra lokacija, vjeruj mi 😏",
+    "Kava + klupica = 10/10 kombinacija",
+    "Ne možeš samo pobjeći od kave 😄",
+    "GPS te već locira 😄",
+    "Zadnja šansa prije deploya ☕"
   ];
 
   let i = 0;
@@ -111,12 +125,19 @@
     document.body.innerHTML = `
       <div style="margin-top:80px;">
         <h1>Dogovoreno 😄</h1>
-        <p>Vidimo se na klupici ☕</p>
-        <p style="margin-top:20px;">
-          📍 <a href="https://www.google.com/maps" target="_blank">
-          Otvori mapu klupice
-          </a>
-        </p>
+        <p>Deployam lokaciju klupice...</p>
+
+        <div id="map" class="map show">
+          📍 Klupica je spremna:
+          <br><br>
+          <iframe
+            width="300"
+            height="250"
+            loading="lazy"
+            allowfullscreen
+            src="https://www.google.com/maps?q=45.798446,15.948483&z=17&output=embed">
+          </iframe>
+        </div>
       </div>
     `;
   }
