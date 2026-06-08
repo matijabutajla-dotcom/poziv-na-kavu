@@ -44,9 +44,7 @@
     #no {
       background-color: #da3633;
       color: white;
-      position: absolute;
-      top: 200px;
-      left: 200px;
+      position: relative;
     }
 
     iframe {
@@ -67,8 +65,8 @@
 </div>
 
 <script>
-  // 🔴 OVDJE STAVI SVOJ BROJ (bez +)
-  const phone = "385915085396";
+  const phone = "385915085396"; // 👈 STAVI SVOJ BROJ
+  let noCount = 0;
 
   const noBtn = document.getElementById("no");
   const question = document.getElementById("question");
@@ -83,43 +81,73 @@
     "Zadnja šansa ☕"
   ];
 
-  let i = 0;
+  function spawnNo(x, y) {
+    const btn = document.createElement("button");
+    btn.innerText = "Ne";
+    btn.style.position = "fixed";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+    btn.style.background = "#da3633";
+    btn.style.color = "white";
+    btn.style.padding = "12px 20px";
+    btn.style.border = "none";
+    btn.style.borderRadius = "6px";
+    btn.style.cursor = "pointer";
+
+    btn.addEventListener("mouseover", () => {
+      noCount++;
+
+      question.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+      spawnNo(
+        Math.random() * window.innerWidth,
+        Math.random() * window.innerHeight
+      );
+
+      if (noCount >= 8) {
+        acceptOverride();
+      }
+    });
+
+    document.body.appendChild(btn);
+  }
 
   noBtn.addEventListener("mouseover", () => {
-    const x = Math.random() * (window.innerWidth - 120);
-    const y = Math.random() * (window.innerHeight - 80);
+    noCount++;
 
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+    spawnNo(
+      Math.random() * window.innerWidth,
+      Math.random() * window.innerHeight
+    );
 
-    question.innerText = messages[i % messages.length];
-    i++;
+    question.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+    if (noCount >= 8) {
+      acceptOverride();
+    }
   });
 
   function accept() {
     document.body.innerHTML = `
-      <div style="margin-top:80px; font-family:Arial; color:#c9d1d9; text-align:center;">
+      <div style="margin-top:80px;">
         <h1>Dogovoreno 😄</h1>
         <p>Deployam lokaciju klupice...</p>
 
-        <div style="margin-top:20px;">
-          📍 Klupica:
-          <br><br>
-          <iframe
-            width="300"
-            height="250"
-            loading="lazy"
-            allowfullscreen
-            src="https://www.google.com/maps?q=45.798446,15.948483&z=17&output=embed">
-          </iframe>
-        </div>
+        <iframe
+          width="300"
+          height="250"
+          loading="lazy"
+          allowfullscreen
+          src="https://www.google.com/maps?q=45.798446,15.948483&z=17&output=embed">
+        </iframe>
+
+        <br><br>
 
         <a 
-          href="https://wa.me/${phone}?text=Hej!%20Prihvaćam%20kavu%20na%20klupici%20☕😄"
+          href="https://wa.me/${phone}?text=Hej!%20Prihvaćam%20kavu%20☕😄"
           target="_blank"
           style="
             display:inline-block;
-            margin-top:20px;
             padding:12px 18px;
             background:#25D366;
             color:white;
@@ -132,6 +160,43 @@
       </div>
     `;
   }
+
+  function acceptOverride() {
+    document.body.innerHTML = `
+      <div style="margin-top:80px; font-family:Arial; text-align:center;">
+        <h1 style="color:#58a6ff;">Ekran se predao 😄</h1>
+        <h2>DA ☕</h2>
+        <p>Vidimo se na klupici.</p>
+
+        <iframe
+          width="300"
+          height="250"
+          style="border:0; border-radius:10px; margin-top:20px;"
+          loading="lazy"
+          allowfullscreen
+          src="https://www.google.com/maps?q=45.798446,15.948483&z=17&output=embed">
+        </iframe>
+
+        <br><br>
+
+        <a 
+          href="https://wa.me/${phone}?text=DA!%20Dolazim%20na%20kavu%20☕😄"
+          target="_blank"
+          style="
+            display:inline-block;
+            padding:12px 18px;
+            background:#25D366;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+          ">
+          Pošalji DA na WhatsApp 📲
+        </a>
+      </div>
+    `;
+  }
+
 </script>
 
 </body>
